@@ -1503,6 +1503,14 @@ final class TimelineView: NSView, NSPopoverDelegate {
             openItem.target = self
             openItem.representedObject = clip.mediaRef
             nestItems.append(openItem)
+            let saveTemplateItem = NSMenuItem(
+                title: L10n.string("Save as Nest Template…"),
+                action: #selector(performSaveNestTemplate(_:)),
+                keyEquivalent: ""
+            )
+            saveTemplateItem.target = self
+            saveTemplateItem.representedObject = clip.mediaRef
+            nestItems.append(saveTemplateItem)
             if singleLinkGroup {
                 let decomposeItem = NSMenuItem(title: L10n.string("Decompose Nested Timeline"), action: #selector(performDecomposeNest(_:)), keyEquivalent: "")
                 decomposeItem.target = self
@@ -1815,6 +1823,12 @@ final class TimelineView: NSView, NSPopoverDelegate {
         guard let item = sender as? NSMenuItem,
               let timelineId = item.representedObject as? String else { return }
         editor.activateTimeline(timelineId)
+    }
+
+    @objc private func performSaveNestTemplate(_ sender: Any?) {
+        guard let item = sender as? NSMenuItem,
+              let timelineId = item.representedObject as? String else { return }
+        editor.presentSaveNestTemplate(rootTimelineId: timelineId)
     }
 
     @objc private func performSetKeyframeInterpolation(_ sender: Any?) {

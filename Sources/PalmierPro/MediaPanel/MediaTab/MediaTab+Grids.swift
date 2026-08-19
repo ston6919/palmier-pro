@@ -429,6 +429,7 @@ extension MediaTab {
             },
             onCancelRename: { renamingTimelineId = nil },
             onDuplicate: { editor.duplicateTimeline(timeline.id) },
+            onSaveTemplate: { editor.presentSaveNestTemplate(rootTimelineId: timeline.id) },
             onDelete: {
                 editor.deleteMediaPanelItems(targeting: MediaPanelItemKey.timeline(timeline.id))
             }

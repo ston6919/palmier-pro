@@ -54,6 +54,20 @@ enum MainMenuBuilder {
         importItem.keyEquivalentModifierMask = [.command]
         menu.addItem(importItem)
 
+        let importNestItem = NSMenuItem(
+            title: L10n.string("Import Nest Template…"),
+            action: #selector(EditorActions.importNestTemplate(_:)),
+            keyEquivalent: ""
+        )
+        menu.addItem(importNestItem)
+
+        let saveNestItem = NSMenuItem(
+            title: L10n.string("Save Nest Template…"),
+            action: #selector(EditorActions.saveNestTemplate(_:)),
+            keyEquivalent: ""
+        )
+        menu.addItem(saveNestItem)
+
         menu.addItem(.separator())
 
         let exportItem = NSMenuItem(title: L10n.string("Export…"), action: #selector(EditorActions.showExport(_:)), keyEquivalent: "e")
@@ -199,6 +213,8 @@ enum MainMenuBuilder {
     func rippleDeleteSelected(_ sender: Any?)
     func toggleRippleTimelineMarkers(_ sender: Any?)
     func importMedia(_ sender: Any?)
+    func importNestTemplate(_ sender: Any?)
+    func saveNestTemplate(_ sender: Any?)
     func newMediaFolder(_ sender: Any?)
     func showExport(_ sender: Any?)
     func toggleMediaPanel(_ sender: Any?)

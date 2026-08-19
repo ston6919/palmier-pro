@@ -12,6 +12,7 @@ struct TimelineTileView: View {
     let onCommitRename: (String) -> Void
     let onCancelRename: () -> Void
     let onDuplicate: () -> Void
+    let onSaveTemplate: () -> Void
     let onDelete: () -> Void
 
     var body: some View {
@@ -51,6 +52,7 @@ struct TimelineTileView: View {
             Button(L10n.string("Open")) { onOpen() }
             Button(L10n.string("Rename")) { isRenaming = true }
             Button(L10n.string("Duplicate")) { onDuplicate() }
+            Button(L10n.string("Save as Nest Template…")) { onSaveTemplate() }
             Divider()
             Button(L10n.string("Delete"), role: .destructive) { onDelete() }
                 .disabled(!canDelete)

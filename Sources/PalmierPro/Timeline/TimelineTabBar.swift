@@ -125,6 +125,9 @@ private struct TimelineTabBarContent: View, Equatable {
         .contextMenu {
             Button(L10n.string("Rename")) { renamingTabId = tab.id }
             Button(L10n.string("Duplicate")) { editor.duplicateTimeline(tab.id) }
+            Button(L10n.string("Save as Nest Template…")) {
+                editor.presentSaveNestTemplate(rootTimelineId: tab.id)
+            }
             Divider()
             Button(L10n.string("Close Tab")) { editor.closeTimelineTab(tab.id) }
                 .disabled(tabs.count <= 1)

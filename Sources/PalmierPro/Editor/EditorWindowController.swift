@@ -308,6 +308,14 @@ extension EditorWindowController: EditorActions {
         // Handled by MediaTab directly
     }
 
+    @objc func importNestTemplate(_ sender: Any?) {
+        editorViewModel.presentImportNestTemplate()
+    }
+
+    @objc func saveNestTemplate(_ sender: Any?) {
+        editorViewModel.saveNestTemplateFromSelectionOrActive()
+    }
+
     @objc func newMediaFolder(_ sender: Any?) {
         guard handlesMediaPanelCommands else { return }
         editorViewModel.mediaPanelNewFolderRequestTick &+= 1
