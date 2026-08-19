@@ -102,8 +102,35 @@ struct NestRenderTests {
         #expect(isRed(f.tl), "TL through two nest levels: \(f.tl)")
         #expect(isWhite(f.br), "BR through two nest levels: \(f.br)")
     }
+
+    @Test func textOnlyNestLeavesGapsTransparent() async throws {
+        // Text-only child nest stacked over a pattern clip: empty nest pixels must
+        // reveal the pattern, not paint opaque black over it.
+        var text = Fixtures.clip(id: "txt", mediaRef: "", mediaType: .text, start: 0, duration: 60)
+        text.textContent = "HELLO"
+        var style = TextStyle()
+        style.color = .init(r: 1, g: 1, b: 1, a: 1)
+        style.shadow.enabled = false
+        style.fontScale = 2
+        text.textStyle = style
+        text.transform = Transform(topLeft: (0.1, 0.4), width: 0.8, height: 0.25)
+
+        let child = CompositorFixtures.timeline([Fixtures.videoTrack(clips: [text])])
+        let parent = CompositorFixtures.timeline([
+            Fixtures.videoTrack(clips: [Self.nestClip(for: child)]),
+            Fixtures.videoTrack(clips: [CompositorFixtures.patternClip()]),
+        ])
+
+        let f = try await CompositorRenderTests.render(parent, frame: 15, timelines: [child, parent])
+        #expect(isRed(f.tl), "nest gap TL should show pattern red: \(f.tl)")
+        #expect(isGreen(f.tr), "nest gap TR should show pattern green: \(f.tr)")
+        #expect(isBlue(f.bl), "nest gap BL should show pattern blue: \(f.bl)")
+        #expect(isWhite(f.br), "nest gap BR should show pattern white: \(f.br)")
+    }
 }
 
 private let isRed = CompositorFixtures.isRed
+private let isGreen = CompositorFixtures.isGreen
+private let isBlue = CompositorFixtures.isBlue
 private let isWhite = CompositorFixtures.isWhite
 private let isBlack = CompositorFixtures.isBlack

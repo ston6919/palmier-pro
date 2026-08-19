@@ -678,7 +678,7 @@ enum CompositionBuilder {
             return flat
         }
 
-        // Group layer for one segment window; empty children still render (nest gaps are opaque black).
+        // Group layer for one segment window; empty children still render (nest gaps stay transparent).
         func nestGroupPlan(carrier: Clip, depth: Int, window: Range<Int>) -> LayerPlan? {
             guard let flat = flattened(for: carrier, depth: depth) else { return nil }
             var children: [LayerPlan] = []

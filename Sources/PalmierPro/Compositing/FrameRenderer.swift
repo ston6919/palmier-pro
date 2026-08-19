@@ -129,6 +129,7 @@ enum FrameRenderer {
     }
 
     /// Children composite at the child canvas; the nest clip's pipeline runs on the result.
+    /// Empty nest areas stay transparent so lower parent tracks show through.
     private static func composedGroupLayer(
         _ layer: LayerPlan,
         children: [LayerPlan],
@@ -141,11 +142,12 @@ enum FrameRenderer {
         let alpha = min(1.0, max(0.0, layer.clip.opacityAt(frame: frame)))
         guard alpha > 0, canvas.width > 0, canvas.height > 0 else { return nil }
         let canvasRect = CGRect(origin: .zero, size: canvas)
-        let base = CIImage(color: .black).cropped(to: canvasRect)
+        let base = CIImage(color: .clear).cropped(to: canvasRect)
         let intermediate = composite(
             layers: children, over: base, frame: frame,
             renderSize: canvas, sourceFrame: sourceFrame, gateByClipRange: true
         )
+            .unpremultiplyingAlpha()
         return applyClipPipeline(
             image: intermediate, srcHeight: canvas.height, layer: layer, frame: frame,
             renderSize: renderSize, alpha: alpha, bakeOpacity: bakeOpacity
